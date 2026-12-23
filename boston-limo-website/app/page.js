@@ -35,10 +35,10 @@ export default function Home() {
         <div className="hero-kicker"><span /> Boston’s private chauffeur service</div>
         <h1>Every journey,<br /><em>exceptionally</em> driven.</h1>
         <p>Premium airport, corporate, and event transportation—delivered with precision, discretion, and a personal touch.</p>
-        <div className="hero-actions"><Link href="/book" className="button button--gold">Reserve your ride <span>↗</span></Link><button className="button button--ghost" onClick={() => handleScroll("services")}>Explore services</button></div>
+        <div className="hero-actions"><Link href="/book" className="button button--gold">Reserve your ride <span>↗</span></Link><a className="button button--ghost" href="#services">Explore services</a></div>
       </div>
       <div className="hero-proof"><div className="proof-rating"><FontAwesomeIcon icon={faStar} /><span>5.0</span></div><p>Trusted by Boston travelers<br />for every important mile.</p></div>
-      <button className="scroll-cue" onClick={() => handleScroll("about")} aria-label="Scroll to about section"><span>Discover</span><FontAwesomeIcon icon={faArrowDown} /></button>
+      <a className="scroll-cue" href="#about" aria-label="Scroll to about section"><span>Discover</span><FontAwesomeIcon icon={faArrowDown} /></a>
     </section>
 
     <section className="intro section-shell" id="about" ref={about}>
