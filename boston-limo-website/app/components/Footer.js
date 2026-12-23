@@ -1,17 +1,9 @@
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faFacebook } from '@fortawesome/free-brands-svg-icons'
-import { faWhatsapp } from '@fortawesome/free-brands-svg-icons';
-import { faInstagram } from '@fortawesome/free-brands-svg-icons';
+import Link from "next/link";
 
 export default function Footer() {
-    return (
-      <footer className="bg-black text-white py-8 font-lora text-sm">
-        <div className='items-center justify-center flex'>
-          <a href='/'><h1 className="text-3xl text-yellow-400 font-vibes">Boston Luxury Limo</h1></a>
-        </div>
-      <div className="mt-2 text-center text-sm">
-        <p>© 2025 Boston Luxury Limo</p>
-      </div>
-    </footer>
-    )
+  return <footer className="footer"><div className="footer-inner">
+    <Link className="brand brand--footer" href="/"><span className="brand-mark">BL</span><span className="brand-copy"><strong>Boston Luxury</strong><small>Private Chauffeur</small></span></Link>
+    <p>Elevated transportation, thoughtfully delivered.</p>
+    <div className="footer-meta"><span>© {new Date().getFullYear()} Boston Luxury Limo</span><span>Boston, Massachusetts</span></div>
+  </div></footer>;
 }

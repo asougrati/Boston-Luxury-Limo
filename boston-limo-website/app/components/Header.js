@@ -1,46 +1,44 @@
-import { useState } from "react"
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faBars } from '@fortawesome/free-solid-svg-icons';
+"use client";
 
-export default function Header({onScrollToSection}) {
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faBars, faXmark } from "@fortawesome/free-solid-svg-icons";
 
-    const [isMenuOpen, setIsMenuOpen] = useState(false);
-    const toggleMenu = () => 
-        setIsMenuOpen(!isMenuOpen);
+const navItems = [{ label: "About", section: "about" }, { label: "Services", section: "services" }, { label: "Contact", section: "contact" }];
 
-    return (
-    <header className="sticky top-0 z-50">
-        <div className="flex flex-row justify-between px-2 bg-black items-center md:px-8">
-          <a className="md:text-4xl text-2xl p-4 text-yellow-400 font-vibes w-3/4 md:w-1/2" href='.'>Boston Luxury Limo</a>
-          <button className="flex p-2 lg:hidden justify-end w-1/4 md:w-1/2" onClick={toggleMenu}>
-            <FontAwesomeIcon icon={faBars} className='text-white hover:text-gray-400 p-2 text-xl'/>
-          </button>
-          <nav className={`flex py-5 lg:block ${isMenuOpen ? 'block' : 'hidden'}`}>
-            <ul className={`flex justify-between items-center flex-col bg-white w-full absolute top-full left-0 lg:flex-row lg:bg-black text-sm font-lora font-bold text-black lg:text-white lg:items-center lg:h-full lg:static`}>
-                <li className="border-b-2 md:border-b-0">
-                  <button onClick={() => {onScrollToSection("about"); toggleMenu();}} className="p-4 hover:text-gray-400">About Us</button>
-                  </li>
-                <li className="border-b-2 lg:border-b-0">
-                  <button onClick={() => {onScrollToSection("services"); toggleMenu()}} className="p-4 hover:text-gray-400">Services</button>
-                  </li>
-                <li className="lg:mb-0">
-                  <button onClick={() => {onScrollToSection("contact"); toggleMenu()}}className="p-4 hover:text-gray-400">Contact</button>
-                  </li>
-                <li className="hidden lg:block">
-                  <button onClick={() => onScrollToSection("contact")} className="bg-yellow-300 rounded-full text-black p-5 mx-5 font-lora font-semibold hover:bg-yellow-400">Book Now</button>
-                  </li>
-            </ul>
-          </nav>
-        </div>
-      </header>)
+export default function Header({ onScrollToSection }) {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
 
-      // const MenuMobile = React.forwardRef((props, ref) => {
-      //   const {getImageURL} = props;
-      
-      //     return ()
+  useEffect(() => {
+    const handleScroll = () => setIsScrolled(window.scrollY > 24);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
-      // const MenuDesktop = React.forwardRef((props, ref) => {
-      //   const {getImageURL} = props;
-      
-      //     return ()
+  const goTo = (section) => {
+    setIsMenuOpen(false);
+    if (onScrollToSection) onScrollToSection(section);
+    else window.location.href = `/#${section}`;
+  };
+
+  return (
+    <header className={`site-header ${isScrolled ? "site-header--scrolled" : ""}`}>
+      <div className="nav-shell">
+        <Link className="brand" href="/" aria-label="Boston Luxury Limo home">
+          <span className="brand-mark">BL</span>
+          <span className="brand-copy"><strong>Boston Luxury</strong><small>Private Chauffeur</small></span>
+        </Link>
+        <nav className={`nav-links ${isMenuOpen ? "nav-links--open" : ""}`} aria-label="Main navigation">
+          {navItems.map((item) => <button key={item.section} onClick={() => goTo(item.section)}>{item.label}</button>)}
+          <Link href="/book" className="nav-cta" onClick={() => setIsMenuOpen(false)}>Reserve a ride <span aria-hidden="true">↗</span></Link>
+        </nav>
+        <button className="menu-toggle" onClick={() => setIsMenuOpen((open) => !open)} aria-label={isMenuOpen ? "Close navigation" : "Open navigation"} aria-expanded={isMenuOpen}>
+          <FontAwesomeIcon icon={isMenuOpen ? faXmark : faBars} />
+        </button>
+      </div>
+    </header>
+  );
 }
