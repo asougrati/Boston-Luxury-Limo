@@ -22,9 +22,9 @@ em { font-family: "Lora", serif; font-weight: 400; }
 .brand-copy strong { font-family: "Lora", serif; font-weight: 500; font-size: 17px; letter-spacing: .02em; }
 .brand-copy small { color: rgba(255,255,255,.58); font-size: 8px; text-transform: uppercase; letter-spacing: .28em; }
 .nav-links { display: flex; align-items: center; gap: 34px; }
-.nav-links button { border: 0; background: none; color: inherit; padding: 10px 0; font-size: 12px; text-transform: uppercase; letter-spacing: .16em; cursor: pointer; position: relative; }
-.nav-links button::after { content: ""; position: absolute; left: 0; bottom: 4px; width: 0; height: 1px; background: var(--gold); transition: width .25s; }
-.nav-links button:hover::after { width: 100%; }
+.nav-links > a:not(.nav-cta) { color: inherit; padding: 10px 0; font-size: 12px; text-transform: uppercase; letter-spacing: .16em; cursor: pointer; position: relative; }
+.nav-links > a:not(.nav-cta)::after { content: ""; position: absolute; left: 0; bottom: 4px; width: 0; height: 1px; background: var(--gold); transition: width .25s; }
+.nav-links > a:not(.nav-cta):hover::after { width: 100%; }
 .nav-cta { border: 1px solid rgba(255,255,255,.35); padding: 14px 18px; font-size: 11px; text-transform: uppercase; letter-spacing: .15em; transition: .25s; }
 .nav-cta:hover { background: var(--gold); color: var(--ink); border-color: var(--gold); }
 .nav-cta span { margin-left: 12px; }
@@ -151,7 +151,7 @@ em { font-family: "Lora", serif; font-weight: 400; }
   .menu-toggle { display: block; }
   .nav-links { position: absolute; inset: 78px 0 auto; background: rgba(11,11,10,.98); flex-direction: column; align-items: stretch; gap: 0; padding: 16px 5vw 30px; opacity: 0; pointer-events: none; transform: translateY(-10px); transition: .25s; border-top: 1px solid rgba(255,255,255,.1); }
   .nav-links--open { opacity: 1; pointer-events: auto; transform: none; }
-  .nav-links button { padding: 17px 0; text-align: left; border-bottom: 1px solid rgba(255,255,255,.1); }
+  .nav-links > a:not(.nav-cta) { padding: 17px 0; text-align: left; border-bottom: 1px solid rgba(255,255,255,.1); }
   .nav-cta { margin-top: 18px; text-align: center; }
   .hero-image { object-position: 65% center; }
   .hero-overlay { background: linear-gradient(90deg,rgba(6,6,5,.9),rgba(6,6,5,.28)), linear-gradient(0deg,rgba(6,6,5,.65),transparent); }

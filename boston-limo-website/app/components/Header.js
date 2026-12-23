@@ -18,10 +18,12 @@ export default function Header({ onScrollToSection }) {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const goTo = (section) => {
+  const goTo = (event, section) => {
     setIsMenuOpen(false);
-    if (onScrollToSection) onScrollToSection(section);
-    else window.location.href = `/#${section}`;
+    if (onScrollToSection) {
+      event.preventDefault();
+      onScrollToSection(section);
+    }
   };
 
   return (
@@ -32,7 +34,7 @@ export default function Header({ onScrollToSection }) {
           <span className="brand-copy"><strong>Boston Luxury</strong><small>Private Chauffeur</small></span>
         </Link>
         <nav className={`nav-links ${isMenuOpen ? "nav-links--open" : ""}`} aria-label="Main navigation">
-          {navItems.map((item) => <button key={item.section} onClick={() => goTo(item.section)}>{item.label}</button>)}
+          {navItems.map((item) => <a key={item.section} href={`/#${item.section}`} onClick={(event) => goTo(event, item.section)}>{item.label}</a>)}
           <Link href="/book" className="nav-cta" onClick={() => setIsMenuOpen(false)}>Reserve a ride <span aria-hidden="true">↗</span></Link>
         </nav>
         <button className="menu-toggle" onClick={() => setIsMenuOpen((open) => !open)} aria-label={isMenuOpen ? "Close navigation" : "Open navigation"} aria-expanded={isMenuOpen}>
