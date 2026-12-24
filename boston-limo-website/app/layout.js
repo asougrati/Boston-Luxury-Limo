@@ -1,7 +1,7 @@
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/next";
 
-const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.bostonluxurylimo.com").replace(/\/$/, "");
+import { siteUrl } from "./site-url";
 
 export const metadata = {
   metadataBase: new URL(siteUrl),
